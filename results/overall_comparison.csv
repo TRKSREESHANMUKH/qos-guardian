@@ -1,0 +1,5 @@
+Algorithm,Duration (s),Total Generated,Total Delivered,Total Dropped,Delivery Ratio (%),Loss Rate (%),Avg Delay (ms),P95 Delay (ms),Avg Wait (ms),Avg Jitter (ms),Throughput (Mbps),Bandwidth Util (%),QoS Satisfaction (%),Jain's Fairness,Sim Runtime (s)
+FIFO,10.0,4774,4770,0,99.92,0.0,13.35,19.01,2.53,1.81,3.877,38.77,100.0,0.6376,0.3575
+Strict Priority,10.0,4774,4771,0,99.94,0.0,13.05,21.54,2.24,1.85,3.878,38.78,100.0,0.6377,0.3048
+WFQ,10.0,4774,4771,0,99.94,0.0,13.18,20.15,2.37,1.58,3.878,38.78,100.0,0.6377,0.2346
+AQHS,10.0,4774,4771,0,99.94,0.0,13.13,19.28,2.32,1.7,3.878,38.78,100.0,0.6377,0.2762

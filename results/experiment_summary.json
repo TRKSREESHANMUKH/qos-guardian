@@ -1,0 +1,353 @@
+{
+  "scenario": "Moderate Congestion",
+  "config": {
+    "simulation": {
+      "duration_seconds": 10.0,
+      "seed": 42
+    },
+    "network": {
+      "bottleneck_bandwidth_mbps": 10.0,
+      "propagation_delay_ms": 10.0,
+      "queue_capacity_packets": 60
+    },
+    "traffic_classes": {
+      "VOICE": {
+        "priority": 1,
+        "default_weight": 5,
+        "delay_target_ms": 150.0,
+        "rate_packets_per_sec": 50.0,
+        "mean_size_bytes": 160,
+        "size_std_bytes": 20,
+        "min_size_bytes": 64,
+        "max_size_bytes": 250
+      },
+      "VIDEO": {
+        "priority": 2,
+        "default_weight": 3,
+        "delay_target_ms": 250.0,
+        "rate_packets_per_sec": 300.0,
+        "mean_size_bytes": 1000,
+        "size_std_bytes": 200,
+        "min_size_bytes": 400,
+        "max_size_bytes": 1500
+      },
+      "FILE": {
+        "priority": 3,
+        "default_weight": 2,
+        "delay_target_ms": 1000.0,
+        "rate_packets_per_sec": 120.0,
+        "mean_size_bytes": 1400,
+        "size_std_bytes": 100,
+        "min_size_bytes": 800,
+        "max_size_bytes": 1500
+      }
+    },
+    "aqhs_parameters": {
+      "deadline_weight_w1": 0.45,
+      "waiting_weight_w2": 0.35,
+      "congestion_weight_w3": 0.2,
+      "starvation_threshold_ms": 600.0,
+      "starvation_boost": 2.5
+    }
+  },
+  "overall_metrics": {
+    "FIFO": {
+      "scheduler_name": "FIFO",
+      "duration_s": 10.0,
+      "runtime_s": 0.3575,
+      "total_generated": 4774,
+      "total_admitted": 4774,
+      "total_delivered": 4770,
+      "total_dropped": 0,
+      "total_unfinished": 4,
+      "overall_packet_loss_rate_pct": 0.0,
+      "overall_delivery_ratio_pct": 99.92,
+      "overall_avg_delay_ms": 13.35,
+      "overall_p95_delay_ms": 19.01,
+      "overall_avg_wait_time_ms": 2.53,
+      "overall_avg_jitter_ms": 1.81,
+      "total_throughput_mbps": 3.877,
+      "bandwidth_utilisation_pct": 38.77,
+      "overall_qos_satisfaction_pct": 100.0,
+      "jains_fairness_index": 0.6376,
+      "per_class": {
+        "VOICE": {
+          "traffic_type": "VOICE",
+          "generated_packets": 483,
+          "admitted_packets": 483,
+          "delivered_packets": 483,
+          "dropped_packets": 0,
+          "unfinished_packets": 0,
+          "packet_loss_rate_pct": 0.0,
+          "packet_delivery_ratio_pct": 100.0,
+          "avg_end_to_end_delay_ms": 12.81,
+          "p95_end_to_end_delay_ms": 18.49,
+          "avg_queue_wait_time_ms": 2.69,
+          "avg_jitter_ms": 2.29,
+          "throughput_mbps": 0.061,
+          "qos_satisfaction_rate_pct": 100.0
+        },
+        "VIDEO": {
+          "traffic_type": "VIDEO",
+          "generated_packets": 3054,
+          "admitted_packets": 3054,
+          "delivered_packets": 3052,
+          "dropped_packets": 0,
+          "unfinished_packets": 2,
+          "packet_loss_rate_pct": 0.0,
+          "packet_delivery_ratio_pct": 99.93,
+          "avg_end_to_end_delay_ms": 13.32,
+          "p95_end_to_end_delay_ms": 18.95,
+          "avg_queue_wait_time_ms": 2.52,
+          "avg_jitter_ms": 1.31,
+          "throughput_mbps": 2.444,
+          "qos_satisfaction_rate_pct": 100.0
+        },
+        "FILE": {
+          "traffic_type": "FILE",
+          "generated_packets": 1237,
+          "admitted_packets": 1237,
+          "delivered_packets": 1235,
+          "dropped_packets": 0,
+          "unfinished_packets": 2,
+          "packet_loss_rate_pct": 0.0,
+          "packet_delivery_ratio_pct": 99.84,
+          "avg_end_to_end_delay_ms": 13.62,
+          "p95_end_to_end_delay_ms": 19.16,
+          "avg_queue_wait_time_ms": 2.5,
+          "avg_jitter_ms": 1.83,
+          "throughput_mbps": 1.371,
+          "qos_satisfaction_rate_pct": 100.0
+        }
+      }
+    },
+    "Strict Priority": {
+      "scheduler_name": "Strict Priority",
+      "duration_s": 10.0,
+      "runtime_s": 0.3048,
+      "total_generated": 4774,
+      "total_admitted": 4774,
+      "total_delivered": 4771,
+      "total_dropped": 0,
+      "total_unfinished": 3,
+      "overall_packet_loss_rate_pct": 0.0,
+      "overall_delivery_ratio_pct": 99.94,
+      "overall_avg_delay_ms": 13.05,
+      "overall_p95_delay_ms": 21.54,
+      "overall_avg_wait_time_ms": 2.24,
+      "overall_avg_jitter_ms": 1.85,
+      "total_throughput_mbps": 3.878,
+      "bandwidth_utilisation_pct": 38.78,
+      "overall_qos_satisfaction_pct": 100.0,
+      "jains_fairness_index": 0.6377,
+      "per_class": {
+        "VOICE": {
+          "traffic_type": "VOICE",
+          "generated_packets": 483,
+          "admitted_packets": 483,
+          "delivered_packets": 483,
+          "dropped_packets": 0,
+          "unfinished_packets": 0,
+          "packet_loss_rate_pct": 0.0,
+          "packet_delivery_ratio_pct": 100.0,
+          "avg_end_to_end_delay_ms": 10.72,
+          "p95_end_to_end_delay_ms": 12.48,
+          "avg_queue_wait_time_ms": 0.59,
+          "avg_jitter_ms": 0.78,
+          "throughput_mbps": 0.061,
+          "qos_satisfaction_rate_pct": 100.0
+        },
+        "VIDEO": {
+          "traffic_type": "VIDEO",
+          "generated_packets": 3054,
+          "admitted_packets": 3054,
+          "delivered_packets": 3052,
+          "dropped_packets": 0,
+          "unfinished_packets": 2,
+          "packet_loss_rate_pct": 0.0,
+          "packet_delivery_ratio_pct": 99.93,
+          "avg_end_to_end_delay_ms": 12.1,
+          "p95_end_to_end_delay_ms": 15.68,
+          "avg_queue_wait_time_ms": 1.3,
+          "avg_jitter_ms": 1.11,
+          "throughput_mbps": 2.444,
+          "qos_satisfaction_rate_pct": 100.0
+        },
+        "FILE": {
+          "traffic_type": "FILE",
+          "generated_packets": 1237,
+          "admitted_packets": 1237,
+          "delivered_packets": 1236,
+          "dropped_packets": 0,
+          "unfinished_packets": 1,
+          "packet_loss_rate_pct": 0.0,
+          "packet_delivery_ratio_pct": 99.92,
+          "avg_end_to_end_delay_ms": 16.32,
+          "p95_end_to_end_delay_ms": 28.96,
+          "avg_queue_wait_time_ms": 5.21,
+          "avg_jitter_ms": 3.65,
+          "throughput_mbps": 1.372,
+          "qos_satisfaction_rate_pct": 100.0
+        }
+      }
+    },
+    "WFQ": {
+      "scheduler_name": "WFQ",
+      "duration_s": 10.0,
+      "runtime_s": 0.2346,
+      "total_generated": 4774,
+      "total_admitted": 4774,
+      "total_delivered": 4771,
+      "total_dropped": 0,
+      "total_unfinished": 3,
+      "overall_packet_loss_rate_pct": 0.0,
+      "overall_delivery_ratio_pct": 99.94,
+      "overall_avg_delay_ms": 13.18,
+      "overall_p95_delay_ms": 20.15,
+      "overall_avg_wait_time_ms": 2.37,
+      "overall_avg_jitter_ms": 1.58,
+      "total_throughput_mbps": 3.878,
+      "bandwidth_utilisation_pct": 38.78,
+      "overall_qos_satisfaction_pct": 100.0,
+      "jains_fairness_index": 0.6377,
+      "per_class": {
+        "VOICE": {
+          "traffic_type": "VOICE",
+          "generated_packets": 483,
+          "admitted_packets": 483,
+          "delivered_packets": 483,
+          "dropped_packets": 0,
+          "unfinished_packets": 0,
+          "packet_loss_rate_pct": 0.0,
+          "packet_delivery_ratio_pct": 100.0,
+          "avg_end_to_end_delay_ms": 10.69,
+          "p95_end_to_end_delay_ms": 12.36,
+          "avg_queue_wait_time_ms": 0.56,
+          "avg_jitter_ms": 0.77,
+          "throughput_mbps": 0.061,
+          "qos_satisfaction_rate_pct": 100.0
+        },
+        "VIDEO": {
+          "traffic_type": "VIDEO",
+          "generated_packets": 3054,
+          "admitted_packets": 3054,
+          "delivered_packets": 3052,
+          "dropped_packets": 0,
+          "unfinished_packets": 2,
+          "packet_loss_rate_pct": 0.0,
+          "packet_delivery_ratio_pct": 99.93,
+          "avg_end_to_end_delay_ms": 13.06,
+          "p95_end_to_end_delay_ms": 19.08,
+          "avg_queue_wait_time_ms": 2.26,
+          "avg_jitter_ms": 1.41,
+          "throughput_mbps": 2.444,
+          "qos_satisfaction_rate_pct": 100.0
+        },
+        "FILE": {
+          "traffic_type": "FILE",
+          "generated_packets": 1237,
+          "admitted_packets": 1237,
+          "delivered_packets": 1236,
+          "dropped_packets": 0,
+          "unfinished_packets": 1,
+          "packet_loss_rate_pct": 0.0,
+          "packet_delivery_ratio_pct": 99.92,
+          "avg_end_to_end_delay_ms": 14.45,
+          "p95_end_to_end_delay_ms": 22.3,
+          "avg_queue_wait_time_ms": 3.34,
+          "avg_jitter_ms": 2.56,
+          "throughput_mbps": 1.372,
+          "qos_satisfaction_rate_pct": 100.0
+        }
+      }
+    },
+    "AQHS": {
+      "scheduler_name": "AQHS",
+      "duration_s": 10.0,
+      "runtime_s": 0.2762,
+      "total_generated": 4774,
+      "total_admitted": 4774,
+      "total_delivered": 4771,
+      "total_dropped": 0,
+      "total_unfinished": 3,
+      "overall_packet_loss_rate_pct": 0.0,
+      "overall_delivery_ratio_pct": 99.94,
+      "overall_avg_delay_ms": 13.13,
+      "overall_p95_delay_ms": 19.28,
+      "overall_avg_wait_time_ms": 2.32,
+      "overall_avg_jitter_ms": 1.7,
+      "total_throughput_mbps": 3.878,
+      "bandwidth_utilisation_pct": 38.78,
+      "overall_qos_satisfaction_pct": 100.0,
+      "jains_fairness_index": 0.6377,
+      "per_class": {
+        "VOICE": {
+          "traffic_type": "VOICE",
+          "generated_packets": 483,
+          "admitted_packets": 483,
+          "delivered_packets": 483,
+          "dropped_packets": 0,
+          "unfinished_packets": 0,
+          "packet_loss_rate_pct": 0.0,
+          "packet_delivery_ratio_pct": 100.0,
+          "avg_end_to_end_delay_ms": 11.33,
+          "p95_end_to_end_delay_ms": 13.71,
+          "avg_queue_wait_time_ms": 1.2,
+          "avg_jitter_ms": 1.17,
+          "throughput_mbps": 0.061,
+          "qos_satisfaction_rate_pct": 100.0
+        },
+        "VIDEO": {
+          "traffic_type": "VIDEO",
+          "generated_packets": 3054,
+          "admitted_packets": 3054,
+          "delivered_packets": 3052,
+          "dropped_packets": 0,
+          "unfinished_packets": 2,
+          "packet_loss_rate_pct": 0.0,
+          "packet_delivery_ratio_pct": 99.93,
+          "avg_end_to_end_delay_ms": 12.66,
+          "p95_end_to_end_delay_ms": 16.43,
+          "avg_queue_wait_time_ms": 1.86,
+          "avg_jitter_ms": 1.16,
+          "throughput_mbps": 2.444,
+          "qos_satisfaction_rate_pct": 100.0
+        },
+        "FILE": {
+          "traffic_type": "FILE",
+          "generated_packets": 1237,
+          "admitted_packets": 1237,
+          "delivered_packets": 1236,
+          "dropped_packets": 0,
+          "unfinished_packets": 1,
+          "packet_loss_rate_pct": 0.0,
+          "packet_delivery_ratio_pct": 99.92,
+          "avg_end_to_end_delay_ms": 15.01,
+          "p95_end_to_end_delay_ms": 24.25,
+          "avg_queue_wait_time_ms": 3.9,
+          "avg_jitter_ms": 2.76,
+          "throughput_mbps": 1.372,
+          "qos_satisfaction_rate_pct": 100.0
+        }
+      }
+    }
+  },
+  "insights": [
+    {
+      "category": "Delay & Latency",
+      "text": "Voice delay under Strict Priority (10.72 ms) was comparable to FIFO (12.81 ms), indicating the network was operating with low queuing backlog."
+    },
+    {
+      "category": "Bandwidth Allocation",
+      "text": "WFQ achieved a Jain's Fairness Index of 0.638. By servicing flows proportionally to assigned weights (5:3:2), it successfully prevented total starvation of background bulk traffic, delivering 1236 File packets."
+    },
+    {
+      "category": "QoS Compliance",
+      "text": "AQHS and FIFO achieved identical QoS satisfaction (100.0%) under the evaluated network parameters."
+    },
+    {
+      "category": "Jitter Performance",
+      "text": "WFQ recorded the lowest average inter-packet delay variation (1.58 ms), which is crucial for smooth playout buffering in real-time video conferencing."
+    }
+  ]
+}

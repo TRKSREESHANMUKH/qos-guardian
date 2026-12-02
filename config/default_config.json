@@ -1,0 +1,50 @@
+{
+  "simulation": {
+    "duration_seconds": 10.0,
+    "seed": 42
+  },
+  "network": {
+    "bottleneck_bandwidth_mbps": 10.0,
+    "propagation_delay_ms": 10.0,
+    "queue_capacity_packets": 60
+  },
+  "traffic_classes": {
+    "VOICE": {
+      "priority": 1,
+      "default_weight": 5,
+      "delay_target_ms": 150.0,
+      "rate_packets_per_sec": 50.0,
+      "mean_size_bytes": 160,
+      "size_std_bytes": 20,
+      "min_size_bytes": 64,
+      "max_size_bytes": 250
+    },
+    "VIDEO": {
+      "priority": 2,
+      "default_weight": 3,
+      "delay_target_ms": 250.0,
+      "rate_packets_per_sec": 300.0,
+      "mean_size_bytes": 1000,
+      "size_std_bytes": 200,
+      "min_size_bytes": 400,
+      "max_size_bytes": 1500
+    },
+    "FILE": {
+      "priority": 3,
+      "default_weight": 2,
+      "delay_target_ms": 1000.0,
+      "rate_packets_per_sec": 120.0,
+      "mean_size_bytes": 1400,
+      "size_std_bytes": 100,
+      "min_size_bytes": 800,
+      "max_size_bytes": 1500
+    }
+  },
+  "aqhs_parameters": {
+    "deadline_weight_w1": 0.45,
+    "waiting_weight_w2": 0.35,
+    "congestion_weight_w3": 0.20,
+    "starvation_threshold_ms": 600.0,
+    "starvation_boost": 2.5
+  }
+}
